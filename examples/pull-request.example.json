@@ -1,0 +1,27 @@
+{
+  "id": "pr_s08_confrontation",
+  "story_id": "story_midnight_letter",
+  "source_branch_id": "branch_s08_confrontation",
+  "target_branch_id": "main",
+  "source_commit_id": "commit_s08_fork_a",
+  "target_commit_id": "commit_s08_main",
+  "title": "Replace silent exit with direct confrontation",
+  "summary": "This branch keeps the same scene purpose and canon but improves direct dramatic payoff.",
+  "semantic_diff_summary": [
+    "Lina confronts Evan instead of leaving silently.",
+    "Scene purpose remains emotional rupture plus suspense.",
+    "Locked canon facts remain intact."
+  ],
+  "ai_recommendation": {
+    "decision": "accept",
+    "confidence": 0.86,
+    "reasons": [
+      "No hard canon violations.",
+      "Higher fork intent match than the target commit.",
+      "Scene-purpose stability remains acceptable."
+    ]
+  },
+  "status": "open",
+  "decision_reason": "",
+  "merge_commit_id": ""
+}

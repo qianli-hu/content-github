@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "story.schema.json",
+  "title": "Story",
+  "type": "object",
+  "required": [
+    "id",
+    "repo_id",
+    "title",
+    "bible",
+    "style_bible",
+    "generation_config",
+    "grounding_pack_refs",
+    "characters",
+    "branches"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "repo_id": { "type": "string" },
+    "title": { "type": "string" },
+    "bible": {
+      "type": "object",
+      "required": ["premise", "canon_rules"],
+      "properties": {
+        "premise": { "type": "string" },
+        "canon_rules": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "style_bible": {
+      "type": "object",
+      "required": ["format", "tone_tags", "visual_tags"],
+      "properties": {
+        "format": { "enum": ["text_manga"] },
+        "tone_tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "visual_tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "generation_config": {
+      "type": "object",
+      "required": ["preset_id", "reader_profile", "genre_mix", "controls"],
+      "properties": {
+        "preset_id": { "type": "string" },
+        "reader_profile": { "type": "string" },
+        "genre_mix": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["genre", "weight"],
+            "properties": {
+              "genre": { "type": "string" },
+              "weight": { "type": "number" }
+            }
+          }
+        },
+        "controls": {
+          "type": "object",
+          "properties": {
+            "tone": { "type": "string" },
+            "pacing": { "type": "string" },
+            "dialogue_density": { "type": "string" },
+            "fork_boldness": { "type": "string" },
+            "panel_style": { "type": "string" },
+            "ending_preference": { "type": "string" }
+          }
+        }
+      }
+    },
+    "grounding_pack_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "voice", "must_hold"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "voice": { "type": "string" },
+          "must_hold": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "branches": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

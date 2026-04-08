@@ -1,0 +1,221 @@
+{
+  "id": "fork_s08_confrontation",
+  "story_id": "story_midnight_letter",
+  "source_branch_id": "main",
+  "source_commit_id": "commit_s08_main",
+  "target_branch_id": "branch_s08_confrontation",
+  "intent": "Lina confronts Evan immediately instead of walking away.",
+  "risk_tier": "medium",
+  "parent_manifest": {
+    "scene_id": "s08",
+    "story_id": "story_midnight_letter",
+    "commit_id": "commit_s08_main",
+    "scene_purpose": "Reveal Lina's emotional rupture and preserve suspense around Evan's role.",
+    "full_text": "Lina closes the letter, says nothing, and leaves Evan alone in the rain.",
+    "canon": {
+      "facts": [
+        "Lina has now read the final letter.",
+        "Evan still does not know who wrote the letters."
+      ],
+      "locked_facts": [
+        "The letter contents are authentic.",
+        "The mother remains dead."
+      ],
+      "location": "rain street outside the mansion",
+      "time_context": "night"
+    },
+    "characters": [
+      {
+        "character_id": "char_lina",
+        "knowledge_state": {
+          "knows_letter_truth": true
+        },
+        "relationship_state": {
+          "trust_in_evan": 0.32
+        },
+        "emotional_state": {
+          "sadness": 0.7
+        }
+      },
+      {
+        "character_id": "char_evan",
+        "knowledge_state": {
+          "knows_letter_author": false
+        },
+        "relationship_state": {
+          "distance_from_lina": 0.68
+        },
+        "emotional_state": {
+          "confusion": 0.75
+        }
+      }
+    ],
+    "feeling_fingerprint": {
+      "tone_tags": ["melancholic", "tense", "withheld"],
+      "pacing": "slow_burn",
+      "stakes": "personal_high",
+      "emotion": {
+        "sadness": 0.7,
+        "anger": 0.2,
+        "hope": 0.3,
+        "suspense": 0.6
+      }
+    },
+    "shot_specs": [
+      {
+        "shot_type": "close_up",
+        "purpose": "show Lina tightening her grip on the letter",
+        "composition": "tight hand crop",
+        "subject_refs": ["gpack_lina_core"]
+      },
+      {
+        "shot_type": "reaction",
+        "purpose": "show Evan stopping short",
+        "composition": "mid shot in rain",
+        "subject_refs": ["gpack_evan_core", "gpack_rain_street"]
+      },
+      {
+        "shot_type": "transition",
+        "purpose": "show Lina turning away into rain",
+        "composition": "rear three-quarter shot",
+        "subject_refs": ["gpack_lina_core", "gpack_rain_street"]
+      }
+    ],
+    "grounding": {
+      "pack_refs": ["gpack_lina_core", "gpack_evan_core", "gpack_rain_street"],
+      "image_refs": ["img_lina_face_v1", "img_evan_face_v1", "img_rain_street_v2"]
+    },
+    "render_policy": {
+      "panel_count_target": 3,
+      "allowed_visual_drift": "low",
+      "preferred_panel_style": "shoujo_noir"
+    },
+    "open_threads": ["who_wrote_letters", "did_evan_hide_the_truth"],
+    "preferred_render_variant_id": "rv_s08_main_v1"
+  },
+  "child_manifest": {
+    "scene_id": "s08_fork_a",
+    "story_id": "story_midnight_letter",
+    "commit_id": "commit_s08_fork_a",
+    "scene_purpose": "Increase direct conflict while preserving the same emotional rupture and suspicion.",
+    "full_text": "Lina stops in the rain, turns back, and demands that Evan answer one question before she leaves.",
+    "canon": {
+      "facts": [
+        "Lina has read the final letter.",
+        "Evan still does not know who wrote the letters."
+      ],
+      "locked_facts": [
+        "The letter contents are authentic.",
+        "The mother remains dead."
+      ],
+      "location": "rain street outside the mansion",
+      "time_context": "night"
+    },
+    "characters": [
+      {
+        "character_id": "char_lina",
+        "knowledge_state": {
+          "knows_letter_truth": true
+        },
+        "relationship_state": {
+          "trust_in_evan": 0.3
+        },
+        "emotional_state": {
+          "sadness": 0.6,
+          "anger": 0.35
+        }
+      },
+      {
+        "character_id": "char_evan",
+        "knowledge_state": {
+          "knows_letter_author": false,
+          "knows_lina_is_suspicious": true
+        },
+        "relationship_state": {
+          "distance_from_lina": 0.63
+        },
+        "emotional_state": {
+          "confusion": 0.8
+        }
+      }
+    ],
+    "feeling_fingerprint": {
+      "tone_tags": ["melancholic", "tense", "direct"],
+      "pacing": "slow_burn",
+      "stakes": "personal_high",
+      "emotion": {
+        "sadness": 0.6,
+        "anger": 0.35,
+        "hope": 0.35,
+        "suspense": 0.65
+      }
+    },
+    "shot_specs": [
+      {
+        "shot_type": "reaction",
+        "purpose": "show Lina freezing mid-step",
+        "composition": "medium profile shot",
+        "subject_refs": ["gpack_lina_core"]
+      },
+      {
+        "shot_type": "close_up",
+        "purpose": "show Lina turning back with wet eyes",
+        "composition": "close face shot",
+        "subject_refs": ["gpack_lina_core"]
+      },
+      {
+        "shot_type": "two_shot",
+        "purpose": "stage the confrontation question",
+        "composition": "tension frame in rain",
+        "subject_refs": ["gpack_lina_core", "gpack_evan_core", "gpack_rain_street"]
+      }
+    ],
+    "grounding": {
+      "pack_refs": ["gpack_lina_core", "gpack_evan_core", "gpack_rain_street"],
+      "image_refs": ["img_lina_face_v1", "img_evan_face_v1", "img_rain_street_v2"]
+    },
+    "render_policy": {
+      "panel_count_target": 3,
+      "allowed_visual_drift": "low",
+      "preferred_panel_style": "shoujo_noir"
+    },
+    "open_threads": ["who_wrote_letters", "did_evan_hide_the_truth"],
+    "preferred_render_variant_id": "rv_s08_fork_a_v1"
+  },
+  "delta": {
+    "changed": [
+      "Lina confronts Evan in-scene instead of leaving silently.",
+      "Evan now learns that Lina suspects him."
+    ],
+    "preserved": [
+      "Rainy confrontation setting",
+      "Melancholic-romantic tension",
+      "Locked canon facts"
+    ],
+    "rationale": "The branch increases direct conflict without changing scene purpose or canon anchors."
+  },
+  "review": {
+    "status": "passed",
+    "scores": {
+      "canon_consistency": 4.8,
+      "character_identity": 4.5,
+      "scene_purpose_match": 4.6,
+      "scene_feel_match": 4.6,
+      "grounding_match": 4.7,
+      "fork_intent_match": 4.8,
+      "clarity": 4.5,
+      "novelty": 4.2
+    },
+    "notes": [
+      "Semantics remain stable while direct conflict increases.",
+      "Grounding packs are reused cleanly."
+    ]
+  },
+  "visibility": {
+    "status": "visible",
+    "novelty_score": 0.71,
+    "clutter_score": 0.22,
+    "trim_votes": 0,
+    "hide_reason": ""
+  }
+}

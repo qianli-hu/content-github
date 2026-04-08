@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fork.schema.json",
+  "title": "Fork",
+  "type": "object",
+  "required": [
+    "id",
+    "story_id",
+    "source_branch_id",
+    "source_commit_id",
+    "target_branch_id",
+    "intent",
+    "child_manifest",
+    "delta",
+    "review",
+    "visibility"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "story_id": { "type": "string" },
+    "source_branch_id": { "type": "string" },
+    "source_commit_id": { "type": "string" },
+    "target_branch_id": { "type": "string" },
+    "intent": { "type": "string" },
+    "risk_tier": { "enum": ["low", "medium", "high"] },
+    "parent_manifest": { "$ref": "scene.schema.json" },
+    "child_manifest": { "$ref": "scene.schema.json" },
+    "delta": {
+      "type": "object",
+      "required": ["changed", "preserved"],
+      "properties": {
+        "changed": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "preserved": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "rationale": { "type": "string" }
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": ["status", "scores"],
+      "properties": {
+        "status": { "enum": ["passed", "failed", "operator_review"] },
+        "scores": {
+          "type": "object",
+          "required": [
+            "canon_consistency",
+            "character_identity",
+            "scene_purpose_match",
+            "scene_feel_match",
+            "grounding_match",
+            "fork_intent_match",
+            "clarity",
+            "novelty"
+          ],
+          "properties": {
+            "canon_consistency": { "type": "number" },
+            "character_identity": { "type": "number" },
+            "scene_purpose_match": { "type": "number" },
+            "scene_feel_match": { "type": "number" },
+            "grounding_match": { "type": "number" },
+            "fork_intent_match": { "type": "number" },
+            "clarity": { "type": "number" },
+            "novelty": { "type": "number" }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "visibility": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "enum": ["visible", "hidden", "duplicate", "rejected", "promoted", "merged"]
+        },
+        "novelty_score": { "type": "number" },
+        "clutter_score": { "type": "number" },
+        "trim_votes": { "type": "integer", "minimum": 0 },
+        "hide_reason": { "type": "string" }
+      }
+    }
+  },
+  "additionalProperties": false
+}

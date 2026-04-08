@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scene.schema.json",
+  "title": "SceneManifest",
+  "type": "object",
+  "required": [
+    "scene_id",
+    "story_id",
+    "commit_id",
+    "scene_purpose",
+    "full_text",
+    "canon",
+    "characters",
+    "feeling_fingerprint",
+    "shot_specs",
+    "grounding",
+    "render_policy"
+  ],
+  "properties": {
+    "scene_id": { "type": "string" },
+    "story_id": { "type": "string" },
+    "commit_id": { "type": "string" },
+    "scene_purpose": { "type": "string" },
+    "full_text": { "type": "string" },
+    "canon": {
+      "type": "object",
+      "required": ["facts", "locked_facts", "location", "time_context"],
+      "properties": {
+        "facts": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "locked_facts": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "location": { "type": "string" },
+        "time_context": { "type": "string" }
+      }
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["character_id", "knowledge_state", "relationship_state"],
+        "properties": {
+          "character_id": { "type": "string" },
+          "knowledge_state": { "type": "object" },
+          "relationship_state": { "type": "object" },
+          "emotional_state": { "type": "object" }
+        }
+      }
+    },
+    "feeling_fingerprint": {
+      "type": "object",
+      "required": ["tone_tags", "pacing", "stakes"],
+      "properties": {
+        "tone_tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "pacing": { "type": "string" },
+        "stakes": { "type": "string" },
+        "emotion": { "type": "object" }
+      }
+    },
+    "shot_specs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["shot_type", "purpose"],
+        "properties": {
+          "shot_type": { "type": "string" },
+          "purpose": { "type": "string" },
+          "composition": { "type": "string" },
+          "subject_refs": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "grounding": {
+      "type": "object",
+      "required": ["pack_refs"],
+      "properties": {
+        "pack_refs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "image_refs": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "render_policy": {
+      "type": "object",
+      "required": ["panel_count_target", "allowed_visual_drift"],
+      "properties": {
+        "panel_count_target": { "type": "integer" },
+        "allowed_visual_drift": { "type": "string" },
+        "preferred_panel_style": { "type": "string" }
+      }
+    },
+    "open_threads": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "preferred_render_variant_id": { "type": "string" }
+  },
+  "additionalProperties": false
+}

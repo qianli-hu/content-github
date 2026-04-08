@@ -1,0 +1,67 @@
+{
+  "id": "story_midnight_letter",
+  "repo_id": "repo_qianlihu_demo",
+  "title": "The Midnight Letter",
+  "bible": {
+    "premise": "A guarded heiress receives anonymous letters that reveal a buried family crime.",
+    "canon_rules": [
+      "Lina has never read the final letter before scene s08.",
+      "Evan does not know who wrote the letters.",
+      "The mother is already dead before the story begins."
+    ]
+  },
+  "style_bible": {
+    "format": "text_manga",
+    "tone_tags": ["romantic", "melancholic", "suspense"],
+    "visual_tags": ["shoujo", "rainy_night", "soft_contrast", "closeups"]
+  },
+  "generation_config": {
+    "preset_id": "romance_mystery_josei",
+    "reader_profile": "josei",
+    "genre_mix": [
+      {
+        "genre": "romance",
+        "weight": 0.6
+      },
+      {
+        "genre": "mystery",
+        "weight": 0.4
+      }
+    ],
+    "controls": {
+      "tone": "melancholic",
+      "pacing": "slow_burn",
+      "dialogue_density": "balanced",
+      "fork_boldness": "moderate",
+      "panel_style": "shoujo_noir",
+      "ending_preference": "bittersweet"
+    }
+  },
+  "grounding_pack_refs": [
+    "gpack_lina_core",
+    "gpack_evan_core",
+    "gpack_rain_street",
+    "gpack_shoujo_noir_style"
+  ],
+  "characters": [
+    {
+      "id": "char_lina",
+      "name": "Lina",
+      "voice": "guarded, intelligent, emotionally restrained",
+      "must_hold": [
+        "rarely speaks directly about pain",
+        "observes before accusing"
+      ]
+    },
+    {
+      "id": "char_evan",
+      "name": "Evan",
+      "voice": "warm, impulsive, sincere",
+      "must_hold": [
+        "moves before thinking",
+        "protective when cornered"
+      ]
+    }
+  ],
+  "branches": ["main", "featured"]
+}

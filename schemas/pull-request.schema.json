@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pull-request.schema.json",
+  "title": "PullRequest",
+  "type": "object",
+  "required": [
+    "id",
+    "story_id",
+    "source_branch_id",
+    "target_branch_id",
+    "status"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "story_id": { "type": "string" },
+    "source_branch_id": { "type": "string" },
+    "target_branch_id": { "type": "string" },
+    "source_commit_id": { "type": "string" },
+    "target_commit_id": { "type": "string" },
+    "title": { "type": "string" },
+    "summary": { "type": "string" },
+    "semantic_diff_summary": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "ai_recommendation": {
+      "type": "object",
+      "properties": {
+        "decision": { "enum": ["accept", "reject", "needs_review"] },
+        "confidence": { "type": "number" },
+        "reasons": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "status": {
+      "enum": ["open", "accepted", "rejected", "needs_review"]
+    },
+    "decision_reason": { "type": "string" },
+    "merge_commit_id": { "type": "string" }
+  },
+  "additionalProperties": false
+}
